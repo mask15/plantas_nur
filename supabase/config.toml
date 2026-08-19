@@ -1,0 +1,4 @@
+project_id = "michiplantas"
+
+[functions.identify-plant]
+verify_jwt = false

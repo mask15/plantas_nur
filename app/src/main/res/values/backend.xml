@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Son datos públicos del cliente. La clave privada de Pl@ntNet nunca va aquí. -->
+    <string name="supabase_url" translatable="false">https://mlvuncjndeyucpkjbtni.supabase.co</string>
+    <string name="supabase_publishable_key" translatable="false">sb_publishable_nByV7bKALdHKmivjy-rPqQ_oJHD-bK2</string>
+</resources>

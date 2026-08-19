@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#246b45">
+  <meta name="description" content="Consulta si una planta puede ser tóxica para tu gato.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MichiPlantas">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <title>MichiPlantas</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <span class="paw" aria-hidden="true">🐾</span>
+      <div><strong>MichiPlantas</strong><small>Plantas seguras, gatos felices</small></div>
+      <span id="network-state" class="network-state" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="install-hint" class="install-hint" hidden>
+      <strong>Instalar en este iPhone</strong>
+      <span>Pulsa <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</span>
+      <button id="dismiss-install" type="button" aria-label="Cerrar indicación">×</button>
+    </section>
+    <section class="intro card">
+      <span aria-hidden="true">🌿</span>
+      <div><h1>¿Es segura para tu gato?</h1><p>Consulta antes de llevar una planta a casa.</p></div>
+    </section>
+
+    <section aria-labelledby="search-heading">
+      <h2 id="search-heading">Buscar por nombre</h2>
+      <form id="search-form" class="search-form">
+        <label class="sr-only" for="plant-query">Nombre de la planta</label>
+        <input id="plant-query" type="search" enterkeyhint="search" autocomplete="off"
+               placeholder="Ej. lirio, aloe vera, monstera…" required>
+        <button type="submit">Comprobar planta</button>
+      </form>
+      <p id="catalogue-state" class="subtle" aria-live="polite">Cargando catálogo…</p>
+      <div id="search-result" aria-live="polite"></div>
+    </section>
+
+    <div class="separator"><span></span><p>o usa una imagen</p><span></span></div>
+
+    <section class="photo-card card" aria-labelledby="photo-heading">
+      <div id="empty-photo">
+        <div class="photo-emoji" aria-hidden="true">📷</div>
+        <h2 id="photo-heading">Identificar con una foto</h2>
+        <p>Haz una foto nítida de las hojas y flores.</p>
+      </div>
+      <img id="photo-preview" alt="Fotografía seleccionada" hidden>
+      <div class="photo-actions">
+        <label class="button primary" for="camera-input">Cámara</label>
+        <input id="camera-input" class="sr-only" type="file" accept="image/*" capture="environment">
+        <label class="button secondary" for="gallery-input">Galería</label>
+        <input id="gallery-input" class="sr-only" type="file" accept="image/*">
+      </div>
+      <button id="remove-photo" class="text-button danger" type="button" hidden>Quitar foto</button>
+      <button id="analyse-photo" class="primary full" type="button" hidden>Identificar planta</button>
+      <p id="analysis-state" class="message" aria-live="polite"></p>
+      <div id="candidate-results"></div>
+    </section>
+
+    <aside class="safety-notice">
+      Información orientativa. La identificación y la toxicidad pueden variar según la especie.
+      Ante ingestión o síntomas, llama a tu veterinario de urgencias.
+    </aside>
+  </main>
+
+  <noscript>Necesitas activar JavaScript para utilizar MichiPlantas.</noscript>
+</body>
+</html>
